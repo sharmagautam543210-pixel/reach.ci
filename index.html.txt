@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reachora | Go Viral & Get Noticed</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        body { background-color: #050505; color: #e5e7eb; overflow-x: hidden; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { motion, AnimatePresence } = window.Motion;
+
+        function ReachoraSite() {
+            const [mobileMenu, setMobileMenu] = useState(false);
+            const [scrollY, setScrollY] = useState(0);
+
+            useEffect(() => {
+                const handleScroll = () => setScrollY(window.scrollY);
+                window.addEventListener("scroll", handleScroll);
+                return () => window.removeEventListener("scroll", handleScroll);
+            }, []);
+
+            const services = [
+                { title: "🚀 Instagram Growth", desc: "Organic scaling, viral content planning, and real engagement." },
+                { title: "📈 YouTube SEO", desc: "Rank higher with keyword research and algorithm-friendly thumbnails." },
+                { title: "🎯 Facebook Ads", desc: "High-ROI campaigns designed to generate leads and massive sales." },
+                { title: "🎬 Video Editing", desc: "Viral-style Reels and Shorts with storytelling that hooks viewers." },
+                { title: "🎨 Graphic Design", desc: "Premium branding and creatives that make your brand stand out." },
+                { title: "💡 Content Strategy", desc: "A complete roadmap from niche selection to viral execution." }
+            ];
+
+            return (
+                <div className="min-h-screen">
+                    {/* Navigation */}
+                    <nav className="fixed top-0 w-full z-50 glass border-b border-white/10 px-6 py-4">
+                        <div className="max-w-6xl mx-auto flex justify-between items-center">
+                            <h1 className="text-white font-black text-2xl tracking-tighter">REACHORA</h1>
+                            <div className="hidden md:flex gap-8 text-sm font-medium text-gray-400">
+                                <a href="#services" className="hover:text-yellow-400 transition-colors">Services</a>
+                                <a href="#pricing" className="hover:text-yellow-400 transition-colors">Pricing</a>
+                                <a href="tel:6376100139" className="text-yellow-500 font-bold">Contact</a>
+                            </div>
+                            <button onClick={() => setMobileMenu(!mobileMenu)} className="md:hidden text-white text-2xl">☰</button>
+                        </div>
+                    </nav>
+
+                    {/* Hero */}
+                    <section className="pt-48 pb-32 px-6 text-center relative">
+                        <div className="absolute top-20 left-1/2 -translate-x-1/2 w-64 h-64 bg-yellow-500/20 blur-[100px] rounded-full -z-10"></div>
+                        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+                            <h1 className="text-6xl md:text-8xl font-black text-white mb-6">
+                                Go <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500">Viral</span>
+                            </h1>
+                            <p className="text-xl text-gray-400 mb-10 max-w-xl mx-auto">We build powerful personal brands that generate authority and income. 🚀</p>
+                            <a href="https://wa.me/916376100139" className="bg-yellow-500 text-black px-10 py-4 rounded-2xl font-bold text-lg shadow-xl shadow-yellow-500/20 hover:scale-105 transition-transform inline-block">
+                                Start Growing Now
+                            </a>
+                        </motion.div>
+                    </section>
+
+                    {/* Services */}
+                    <section id="services" className="py-24 px-6 max-w-6xl mx-auto">
+                        <h2 className="text-4xl font-black text-center mb-16">Expert Services</h2>
+                        <div className="grid md:grid-cols-3 gap-6">
+                            {services.map((s, i) => (
+                                <motion.div key={i} whileHover={{ y: -5 }} className="glass p-8 rounded-3xl">
+                                    <h3 className="text-xl font-bold mb-4 text-yellow-400">{s.title}</h3>
+                                    <p className="text-gray-400">{s.desc}</p>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* Pricing */}
+                    <section id="pricing" className="py-24 px-6 bg-white/[0.02]">
+                        <div className="max-w-6xl mx-auto text-center">
+                            <h2 className="text-4xl font-black mb-16">Choose Your Plan</h2>
+                            <div className="grid md:grid-cols-3 gap-8">
+                                <div className="glass p-10 rounded-[2.5rem]">
+                                    <h3 className="text-lg font-bold mb-4">Basic</h3>
+                                    <p className="text-4xl font-black text-yellow-500 mb-6">₹2,999</p>
+                                    <button className="w-full py-3 bg-white/10 rounded-xl font-bold">Get Started</button>
+                                </div>
+                                <div className="glass p-10 rounded-[2.5rem] border-yellow-500/50 scale-105 bg-yellow-500/[0.05]">
+                                    <h3 className="text-lg font-bold mb-4">Pro (Popular)</h3>
+                                    <p className="text-4xl font-black text-yellow-500 mb-6">₹4,999</p>
+                                    <button className="w-full py-3 bg-yellow-500 text-black rounded-xl font-bold">Get Started</button>
+                                </div>
+                                <div className="glass p-10 rounded-[2.5rem]">
+                                    <h3 className="text-lg font-bold mb-4">Premium</h3>
+                                    <p className="text-4xl font-black text-yellow-500 mb-6">₹8,999</p>
+                                    <button className="w-full py-3 bg-white/10 rounded-xl font-bold">Get Started</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="py-20 border-t border-white/5 text-center">
+                        <p className="font-black text-xl mb-4">REACHORA</p>
+                        <p className="text-gray-500 text-sm">© 2026 Reachora Cloud Agency. Gautam Sharma & Yashraj Joshi.</p>
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<ReachoraSite />);
+    </script>
+</body>
+</html>
